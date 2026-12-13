@@ -35,23 +35,18 @@ void loop() {
   }
   else if(temp==180){
     Serial.println("Second if is reached");
-    for (int j=180; j<=0; j--){
+    while(temp>=0){
+      if(temp==0){
+        break;
+      }
       Serial.println("Second for is reached");
-      my_servo.write(j);
+      my_servo.write(temp);
+      temp--;
       delay(67);
-      Serial.println("This line is reached");
+      Serial.println("This second for loop end is reached");
+      Serial.println(temp);
     }
     temp=0;
   }
-
-
-  // my_servo.write(0);
-  // delay(2000);
-  // my_servo.write(90);
-  // delay(2000);
-  // my_servo.write(180);
-  // delay(2000);
-  // my_servo.write(270);
-  // delay(2000);
 
 }
